@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ගැස්ට්‍රොනොම් මෙනු (Gastronome Menu)</title>
+
+    <style>
+        :root {
+            --primary-color: #6a053c;
+            --secondary-color: #f7e7ce;
+            --accent-color: #d1b068;
+            --whatsapp-green: #25D366;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-content h3 {
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+        }
+
+        .price-tag {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .order-btn {
+            background-color: var(--whatsapp-green);
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            display: block;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        /* Tabs styling */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ගැස්ට්‍රොනොම්</h1>
+    <p>Premium Food Experience</p>
+</header>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterCat('all', this)">සියල්ල</button>
+        <button class="tab-btn" onclick="filterCat('starters', this)">Starters</button>
+        <button class="tab-btn" onclick="filterCat('mains', this)">Mains</button>
+    </div>
+
+    <div class="menu-grid" id="menu-display"></div>
+</div>
+
+<script>
+    const MY_NUMBER = "0712345678"; // ඔබේ අංකය මෙතනට දාන්න
+    
+    // මෙතන තියෙන image වලට ඔබේ පින්තූර වල ලින්ක් දාන්න පුළුවන්
+    const menuData = [
+        { name: "කැප්පචිනෝ සුප්", price: 650, cat: "starters", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400" },
+        { name: "ඉස්සන් කොක්ටේල්", price: 1200, cat: "starters", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400" },
+        { name: "Ribeye Steak", price: 3500, cat: "mains", img: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=400" },
+        { name: "පෑන් ෆ්‍රයිඩ් සැමන්", price: 2800, cat: "mains", img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400" }
+    ];
+
+    function displayMenu(category = 'all') {
+        const container = document.getElementById('menu-display');
+        container.innerHTML = '';
+
+        const filtered = category === 'all' ? menuData : menuData.filter(i => i.cat === category);
+
+        filtered.forEach(item => {
+            const msg = `Hello! I want to order ${item.name}`;
+            const link = `https://wa.me/${MY_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+            container.innerHTML += `
+                <div class="menu-card">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="card-content">
+                        <h3>${item.name}</h3>
+                        <span class="price-tag">රු. ${item.price}</span>
+                        <a href="${link}" target="_blank" class="order-btn">WhatsApp හරහා ඇණවුම් කරන්න</a>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function filterCat(cat, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        displayMenu(cat);
+    }
+
+    displayMenu();
+</script>
+
+</body>
+</html>
